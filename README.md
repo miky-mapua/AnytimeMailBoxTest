@@ -12,7 +12,7 @@ To run these tests, you must have the following software installed on your machi
 
 - **Visual Studio 2019**
 - **.NET Framework 4.8**
-- **Firefox Browser** installed
+- **Firefox Browser**
 - **NUnit Test Adapter**
 
 ---
