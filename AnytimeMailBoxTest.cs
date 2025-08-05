@@ -1,9 +1,7 @@
 using NUnit.Framework;
 using NewTestProject.Framework;
 using NewTestProject.Pages;
-using OpenQA.Selenium.Support.UI;
 using System;
-using OpenQA.Selenium;
 
 namespace NewTestProject
 {
@@ -38,7 +36,8 @@ namespace NewTestProject
         }
 
         [Test]
-        public void Login()
+        [TestCase("test@tester.com", "tester")]
+        public void Login(string username, string password)
         {
 
             LoginPage loginPage = new LoginPage(driver, wait);
@@ -46,7 +45,7 @@ namespace NewTestProject
             driver.Navigate().GoToUrl("https://signup.anytimemailbox.com/login");
             wait.Until(d => d.Title.Contains("Login Anytime Mailbox"));
 
-            loginPage.Login("test@tester.com", "tester");
+            loginPage.Login(username, password);
 
             Assert.That(loginPage.GetErrorMsg, Does.Match("Please verify you are human"));
         }
